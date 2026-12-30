@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SDN PULE 1 - Aplikasi Simulasi TKA</title>
 
+  <!-- Open Graph (WhatsApp, Facebook, Telegram, dll) -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://simtkagadungan.vercel.app/" />
+<meta property="og:title" content="SDN PULE 1 - Aplikasi Simulasi TKA" />
+<meta property="og:description" content="Aplikasi Simulasi Tes Kemampuan Akademik - SDN PULE 1, Kec. Kandat, Kab. Kediri" />
+<meta property="og:image" content="https://raw.githubusercontent.com/sahrulalwi20/tka_pule1/main/logo.png" />
+<meta property="og:image:width" content="512" />
+<meta property="og:image:height" content="512" />
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="SDN PULE 1 - Aplikasi Simulasi TKA" />
+<meta name="twitter:description" content="Aplikasi Simulasi Tes Kemampuan Akademik - SDN PULE 1, Kec. Kadant, Kab. Kediri" />
+<meta name="twitter:image" content="https://raw.githubusercontent.com/sahrulalwi20/tka_pule1/main/logo.png" />
+
   <!-- Favicon Dinamis (Otomatis menggunakan ./logo.png saat IS_PREVIEW = false) -->
   <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231E6091' stroke='%23ffffff' stroke-width='3'/%3E%3Cpath d='M32 14L12 24l20 10 20-10-20-10zm0 26l-14-7v9c0 5 6 9 14 9s14-4 14-9v-9l-14 7z' fill='%23F4B400'/%3E%3C/svg%3E" />
   <link id="app-apple-icon" rel="apple-touch-icon" href="./logo.png" />
@@ -314,16 +329,16 @@
 // ============================================================================
 // KONFIGURASI APLIKASI & FIREBASE
 // ============================================================================
-const IS_PREVIEW = true; // Ubah menjadi false SAAT DEPLOY / PUBLISH agar terhubung murni ke Firebase tanpa data dummy
+const IS_PREVIEW = false; // Ubah menjadi false SAAT DEPLOY / PUBLISH agar terhubung murni ke Firebase tanpa data dummy
 
 // PASTE FIREBASE CONFIG ANDA DI SINI
 const firebaseConfig = {
-  apiKey: "API_KEY_ANDA",
-  authDomain: "PROJECT_ID.firebaseapp.com",
-  projectId: "PROJECT_ID",
-  storageBucket: "PROJECT_ID.appspot.com",
-  messagingSenderId: "SENDER_ID",
-  appId: "APP_ID"
+  apiKey: "AIzaSyD_h8l-zH2p-T5HIVXz5UvgtR6ZsmQwJnk",
+  authDomain: "simulasi-tka-gadungan.firebaseapp.com",
+  projectId: "simulasi-tka-gadungan",
+  storageBucket: "simulasi-tka-gadungan.firebasestorage.app",
+  messagingSenderId: "900272886690",
+  appId: "1:900272886690:web:2b2be73e1e09dec6b218fb"
 };
 
 // Registrasi Service Worker PWA (Hanya aktif di mode produksi HTTPS/Vercel)
@@ -1150,15 +1165,15 @@ const renderLoginSiswa = () => {
             id="login-password"
             required
             placeholder="Masukkan kata sandi..."
-            class="w-full pl-10 pr-11 py-3 text-sm text-slate-800 placeholder-slate-400 bg-white border border-slate-200 rounded-xl focus:border-[#6C3CE9] focus:ring-2 focus:ring-indigo-500/15 focus:outline-none transition"
+            class="w-full pl-10 pr-12 py-3 text-sm text-slate-800 placeholder-slate-400 bg-white border border-slate-200 rounded-xl focus:border-[#6C3CE9] focus:ring-2 focus:ring-indigo-500/15 focus:outline-none transition"
           />
           <button
             type="button"
-            onclick="window.app.togglePassword()"
-            class="absolute right-3.5 text-slate-400 hover:text-slate-700 focus:outline-none"
+            onclick="window.app.togglePassword('login-password', this)"
+            class="absolute right-2.5 p-2 text-slate-400 hover:text-slate-700 focus:outline-none cursor-pointer z-10"
             title="Tampilkan / Sembunyikan Password"
           >
-            <i class="fa-regular ${state.showPassword ? 'fa-eye-slash' : 'fa-eye'} text-sm"></i>
+            <i class="fa-regular ${state.showPassword ? 'fa-eye' : 'fa-eye-slash'} text-sm"></i>
           </button>
         </div>
       </div>
@@ -2100,15 +2115,15 @@ const renderAdminLogin = () => {
             required
             placeholder="••••••••"
             value="${IS_PREVIEW ? 'admin123' : ''}"
-            class="w-full pl-10 pr-11 py-3 text-sm text-slate-800 placeholder-slate-400 bg-white border border-slate-200 rounded-xl focus:border-[#6C3CE9] focus:ring-2 focus:ring-indigo-500/15 focus:outline-none transition"
+            class="w-full pl-10 pr-12 py-3 text-sm text-slate-800 placeholder-slate-400 bg-white border border-slate-200 rounded-xl focus:border-[#6C3CE9] focus:ring-2 focus:ring-indigo-500/15 focus:outline-none transition"
           />
           <button
             type="button"
-            onclick="window.app.togglePassword()"
-            class="absolute right-3.5 text-slate-400 hover:text-slate-700 focus:outline-none"
+            onclick="window.app.togglePassword('admin-password', this)"
+            class="absolute right-2.5 p-2 text-slate-400 hover:text-slate-700 focus:outline-none cursor-pointer z-10"
             title="Tampilkan / Sembunyikan Password"
           >
-            <i class="fa-regular ${state.showPassword ? 'fa-eye-slash' : 'fa-eye'} text-sm"></i>
+            <i class="fa-regular ${state.showPassword ? 'fa-eye' : 'fa-eye-slash'} text-sm"></i>
           </button>
         </div>
       </div>
@@ -4369,12 +4384,26 @@ const startExamTimer = (durasiMenit) => {
 // ============================================================================
 window.app = {
   switchView(viewName) {
+    state.showPassword = false;
     state.currentView = viewName;
     render();
   },
 
-  togglePassword() {
+  togglePassword(inputId, btnEl) {
     state.showPassword = !state.showPassword;
+    const targetId = inputId || (state.currentView === 'admin_login' ? 'admin-password' : 'login-password');
+    const inputEl = document.getElementById(targetId);
+
+    if (inputEl) {
+      inputEl.type = state.showPassword ? 'text' : 'password';
+      const iconEl = btnEl ? btnEl.querySelector('i') : inputEl.parentElement?.querySelector('button i');
+      if (iconEl) {
+        iconEl.classList.remove('fa-eye-slash', 'fa-eye');
+        iconEl.classList.add(state.showPassword ? 'fa-eye' : 'fa-eye-slash');
+      }
+      return;
+    }
+
     render();
   },
 
@@ -4548,6 +4577,7 @@ window.app = {
     if (state.exam.timerInterval) clearInterval(state.exam.timerInterval);
     exitFullScreen();
     state.currentSiswa = null;
+    state.showPassword = false;
     state.currentView = 'login';
     render();
   },
@@ -4717,6 +4747,7 @@ window.app = {
       try { await fbAuthFns.signOut(auth); } catch (_) {}
     }
     state.adminSession = null;
+    state.showPassword = false;
     state.currentView = 'login';
     render();
   },
